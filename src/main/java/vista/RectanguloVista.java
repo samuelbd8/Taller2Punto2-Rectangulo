@@ -44,7 +44,7 @@ public class RectanguloVista extends javax.swing.JFrame {
         txtDy = new javax.swing.JTextField();
         btnMover = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        txtFactor = new javax.swing.JTextField();
         btnEscalar = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
@@ -138,10 +138,10 @@ public class RectanguloVista extends javax.swing.JFrame {
 
         jLabel4.setText("Factor:");
 
-        jTextField1.setText("txtFactor");
-        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+        txtFactor.setText("txtFactor");
+        txtFactor.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField1ActionPerformed(evt);
+                txtFactorActionPerformed(evt);
             }
         });
 
@@ -256,7 +256,7 @@ public class RectanguloVista extends javax.swing.JFrame {
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(txtFactor, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(6, 6, 6)
                                 .addComponent(lblResultado, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -321,7 +321,7 @@ public class RectanguloVista extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtFactor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnEscalar)
                 .addGap(12, 12, 12)
@@ -360,7 +360,10 @@ public class RectanguloVista extends javax.swing.JFrame {
     }//GEN-LAST:event_txtDxActionPerformed
 
     private void btnEscalarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEscalarActionPerformed
-        // TODO add your handling code here:
+         double f = Double.parseDouble(txtFactor.getText());
+
+        controlador.escalar(f);
+        lblResultado.setText("Escalado");
     }//GEN-LAST:event_btnEscalarActionPerformed
 
     private void txtX1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtX1ActionPerformed
@@ -376,7 +379,8 @@ public class RectanguloVista extends javax.swing.JFrame {
     }//GEN-LAST:event_txtY2ActionPerformed
 
     private void btnAreaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAreaActionPerformed
-        // TODO add your handling code here:
+       
+        lblResultado.setText("Área: " + controlador.area());
     }//GEN-LAST:event_btnAreaActionPerformed
 
     private void txtDyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDyActionPerformed
@@ -384,12 +388,16 @@ public class RectanguloVista extends javax.swing.JFrame {
     }//GEN-LAST:event_txtDyActionPerformed
 
     private void btnMoverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMoverActionPerformed
-        // TODO add your handling code here:
+        double dx = Double.parseDouble(txtDx.getText());
+        double dy = Double.parseDouble(txtDy.getText());
+
+        controlador.mover(dx, dy);
+        lblResultado.setText("Movido");
     }//GEN-LAST:event_btnMoverActionPerformed
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void txtFactorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFactorActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_txtFactorActionPerformed
 
     private void txtPXActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPXActionPerformed
         // TODO add your handling code here:
@@ -400,7 +408,12 @@ public class RectanguloVista extends javax.swing.JFrame {
     }//GEN-LAST:event_txtPYActionPerformed
 
     private void btnContieneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnContieneActionPerformed
-        // TODO add your handling code here:
+       boolean r = controlador.contiene(
+            Double.parseDouble(txtPX.getText()),
+            Double.parseDouble(txtPY.getText())
+        );
+
+        lblResultado.setText(r ? "Está dentro" : "No está dentro");
     }//GEN-LAST:event_btnContieneActionPerformed
 
     /**
@@ -458,10 +471,10 @@ public class RectanguloVista extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JLabel lblResultado;
     private javax.swing.JTextField txtDx;
     private javax.swing.JTextField txtDy;
+    private javax.swing.JTextField txtFactor;
     private javax.swing.JTextField txtPX;
     private javax.swing.JTextField txtPY;
     private javax.swing.JTextField txtX1;
