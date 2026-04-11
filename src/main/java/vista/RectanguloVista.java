@@ -3,19 +3,20 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package vista;
-
+import controlador.RectanguloControlador;
 /**
  *
  * @author samue
  */
 public class RectanguloVista extends javax.swing.JFrame {
 
-    /**
-     * Creates new form RectanguloVista
-     */
+    private RectanguloControlador controlador;
+
     public RectanguloVista() {
         initComponents();
+        controlador = new RectanguloControlador();
     }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -67,6 +68,11 @@ public class RectanguloVista extends javax.swing.JFrame {
         Y2.setText("Y2");
 
         txtX1.setText("jTextField1");
+        txtX1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtX1ActionPerformed(evt);
+            }
+        });
 
         txtY1.setText("jTextField2");
         txtY1.addActionListener(new java.awt.event.ActionListener() {
@@ -76,8 +82,18 @@ public class RectanguloVista extends javax.swing.JFrame {
         });
 
         txtX2.setText("jTextField3");
+        txtX2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtX2ActionPerformed(evt);
+            }
+        });
 
         txtY2.setText("jTextField4");
+        txtY2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtY2ActionPerformed(evt);
+            }
+        });
 
         btnCrear.setText("CREAR RECTÁNGULO");
         btnCrear.addActionListener(new java.awt.event.ActionListener() {
@@ -87,6 +103,11 @@ public class RectanguloVista extends javax.swing.JFrame {
         });
 
         btnArea.setText("Calcular Area");
+        btnArea.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAreaActionPerformed(evt);
+            }
+        });
 
         lblResultado.setText("Resultado:");
 
@@ -102,12 +123,27 @@ public class RectanguloVista extends javax.swing.JFrame {
         });
 
         txtDy.setText("jTextField2");
+        txtDy.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtDyActionPerformed(evt);
+            }
+        });
 
         btnMover.setText("MOVER");
+        btnMover.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnMoverActionPerformed(evt);
+            }
+        });
 
         jLabel4.setText("Factor:");
 
         jTextField1.setText("txtFactor");
+        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField1ActionPerformed(evt);
+            }
+        });
 
         btnEscalar.setText("ESCALAR");
         btnEscalar.addActionListener(new java.awt.event.ActionListener() {
@@ -121,10 +157,25 @@ public class RectanguloVista extends javax.swing.JFrame {
         jLabel6.setText("Punto Y:");
 
         txtPX.setText("txtPX");
+        txtPX.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtPXActionPerformed(evt);
+            }
+        });
 
         txtPY.setText("txtPY");
+        txtPY.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtPYActionPerformed(evt);
+            }
+        });
 
         btnContiene.setText("VERIFICAR");
+        btnContiene.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnContieneActionPerformed(evt);
+            }
+        });
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel7.setText("CREAR RECTANGULO:");
@@ -290,7 +341,14 @@ public class RectanguloVista extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCrearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCrearActionPerformed
-        // TODO add your handling code here:
+        double x1 = Double.parseDouble(txtX1.getText());
+        double y1 = Double.parseDouble(txtY1.getText());
+        double x2 = Double.parseDouble(txtX2.getText());
+        double y2 = Double.parseDouble(txtY2.getText());
+
+        controlador.crear(x1, y1, x2, y2);
+        lblResultado.setText("Rectángulo creado");
+    
     }//GEN-LAST:event_btnCrearActionPerformed
 
     private void txtY1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtY1ActionPerformed
@@ -304,6 +362,46 @@ public class RectanguloVista extends javax.swing.JFrame {
     private void btnEscalarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEscalarActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEscalarActionPerformed
+
+    private void txtX1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtX1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtX1ActionPerformed
+
+    private void txtX2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtX2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtX2ActionPerformed
+
+    private void txtY2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtY2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtY2ActionPerformed
+
+    private void btnAreaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAreaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAreaActionPerformed
+
+    private void txtDyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDyActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtDyActionPerformed
+
+    private void btnMoverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMoverActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnMoverActionPerformed
+
+    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField1ActionPerformed
+
+    private void txtPXActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPXActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPXActionPerformed
+
+    private void txtPYActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPYActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPYActionPerformed
+
+    private void btnContieneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnContieneActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnContieneActionPerformed
 
     /**
      * @param args the command line arguments
