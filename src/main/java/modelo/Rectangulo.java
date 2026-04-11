@@ -43,7 +43,7 @@ public class Rectangulo extends Figura {
 
     @Override
     public void mover(double dx, double dy) {
-        if (dx != 0 && dy != 0) return; // solo un eje
+        if (dx != 0 && dy != 0) return; 
 
         p1.setX(p1.getX() + dx);
         p2.setX(p2.getX() + dx);
