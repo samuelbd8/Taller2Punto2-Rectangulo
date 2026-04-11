@@ -32,4 +32,5 @@ public class RectanguloControlador {
 public Rectangulo getRectangulo() {
     return rectangulo;
 }
+
 }
