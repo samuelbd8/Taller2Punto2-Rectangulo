@@ -29,4 +29,7 @@ public class RectanguloControlador {
     public boolean contiene(double x, double y) {
         return rectangulo.contiene(new Punto(x, y));
     }
+public Rectangulo getRectangulo() {
+    return rectangulo;
+}
 }

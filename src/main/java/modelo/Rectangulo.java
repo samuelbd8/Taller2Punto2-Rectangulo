@@ -50,4 +50,29 @@ public class Rectangulo extends Figura {
         p1.setY(p1.getY() + dy);
         p2.setY(p2.getY() + dy);
     }
+    public Punto getP1() { return p1; }
+public Punto getP2() { return p2; }
+
+
+public String dibujarRectangulo(boolean relleno) {
+
+    int base = (int) Math.abs(p2.getX() - p1.getX());
+    int altura = (int) Math.abs(p2.getY() - p1.getY());
+
+    String dibujo = "";
+
+    for (int i = 0; i < altura; i++) {
+        for (int j = 0; j < base; j++) {
+
+            if (i == 0 || i == altura - 1 || j == 0 || j == base - 1 || relleno) {
+                dibujo += "* ";
+            } else {
+                dibujo += "  ";
+            }
+        }
+        dibujo += "\n";
+    }
+
+    return dibujo;
+}
 }
