@@ -68,11 +68,8 @@
                           <Component id="txtY1" min="-2" pref="71" max="-2" attributes="0"/>
                           <Component id="txtX1" min="-2" pref="71" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace min="22" pref="22" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="X2" min="-2" max="-2" attributes="0"/>
-                          <Component id="Y2" alignment="1" min="-2" pref="85" max="-2" attributes="0"/>
-                      </Group>
+                      <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
+                      <Component id="X2" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <Component id="jLabel8" min="-2" pref="37" max="-2" attributes="0"/>
@@ -82,7 +79,9 @@
                               <Component id="txtDy" min="-2" pref="71" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" attributes="0">
-                              <EmptySpace min="-2" pref="352" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="207" max="-2" attributes="0"/>
+                              <Component id="Y2" min="-2" pref="89" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="56" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="1" attributes="0">
                                   <Component id="txtX2" min="-2" pref="71" max="-2" attributes="0"/>
                                   <Component id="txtY2" alignment="1" min="-2" pref="71" max="-2" attributes="0"/>
